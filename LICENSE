@@ -1,0 +1,38 @@
+Mochy iOS — versión para iPhone de Mochy Music
+==============================================
+
+Este proyecto es una adaptación para iOS de Mochy Music, el reproductor
+de música de código abierto para Android creado por realidkroo y
+colaboradores:
+
+    https://github.com/realidkroo/Mochy-Music
+
+Como pide el proyecto original: se mantiene el crédito a Mochy Music y
+a los proyectos que lo hicieron posible, y esta versión se mantiene
+gratuita, sin funciones de pago.
+
+Licencia
+--------
+
+Este programa es software libre: puedes redistribuirlo y/o modificarlo
+bajo los términos de la Licencia Pública General GNU (GNU General
+Public License), versión 3, tal como la publica la Free Software
+Foundation.
+
+Este programa se distribuye con la esperanza de que sea útil, pero SIN
+NINGUNA GARANTÍA; ni siquiera la garantía implícita de COMERCIABILIDAD
+o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. Consulta la Licencia Pública
+General GNU para más detalles.
+
+Texto completo de la licencia GPL-3.0:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+Aviso
+-----
+
+Mochy iOS es un proyecto independiente y no oficial, creado con fines
+personales y educativos. No está afiliado ni respaldado por YouTube,
+YouTube Music, Google, Spotify, Apple ni ningún otro servicio. Todas
+las marcas pertenecen a sus respectivos dueños. La app no aloja ni
+distribuye música: todo el contenido se obtiene de servicios públicos
+de terceros (iTunes Search API y LRCLIB) cuando el usuario lo pide.

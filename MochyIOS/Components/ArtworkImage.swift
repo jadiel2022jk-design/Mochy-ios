@@ -15,10 +15,10 @@ struct ArtworkImage: View {
                     .scaledToFill()
             default:
                 ZStack {
-                    Color.white.opacity(0.08)
+                    Color.secondary.opacity(0.15)
                     Image(systemName: "music.note")
                         .font(.system(size: size * 0.35))
-                        .foregroundStyle(.white.opacity(0.5))
+                        .foregroundStyle(.secondary)
                 }
             }
         }

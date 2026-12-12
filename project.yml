@@ -2,7 +2,7 @@ name: MochyIOS
 options:
   bundleIdPrefix: com.mochy
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "15.0"
   createIntermediateGroups: true
 
 targets:
@@ -14,7 +14,14 @@ targets:
     info:
       path: MochyIOS/Info.plist
       properties:
+        CFBundleDevelopmentRegion: es
         CFBundleDisplayName: Mochy iOS
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleInfoDictionaryVersion: "6.0"
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundlePackageType: APPL
+        LSRequiresIPhoneOS: true
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}

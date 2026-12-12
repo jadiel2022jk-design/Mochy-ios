@@ -14,11 +14,17 @@ struct Song: Codable, Identifiable, Hashable {
     var id: Int { trackId }
 
     /// Portada en alta resolución: la API devuelve 100x100,
-    /// pero acepta pedir 600x600 cambiando la URL.
+    /// pero acepta pedir otro tamaño cambiando la URL.
     var artworkURL: URL? {
+        artworkURL(size: 600)
+    }
+
+    /// Portada con el tamaño elegido en Ajustes (calidad de portada).
+    func artworkURL(size: Int) -> URL? {
         guard let artworkUrl100 else { return nil }
-        let hiRes = artworkUrl100.replacingOccurrences(of: "100x100", with: "600x600")
-        return URL(string: hiRes)
+        let resized = artworkUrl100.replacingOccurrences(
+            of: "100x100", with: "\(size)x\(size)")
+        return URL(string: resized)
     }
 
     /// URL de la vista previa de 30 segundos que reproduce AVPlayer.

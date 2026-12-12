@@ -127,7 +127,7 @@ reinstalarla a mano.
 
 ## Para desarrolladores
 
-- **Requisitos:** iOS 16.0+, Swift 5.9+. Sin CocoaPods ni paquetes SPM:
+- **Requisitos:** iOS 15.0+, Swift 5.9+. Sin CocoaPods ni paquetes SPM:
   solo frameworks de Apple (SwiftUI, AVFoundation, MediaPlayer).
 - **Proyecto generado con [XcodeGen](https://github.com/yonaskolb/XcodeGen):**
   no hay `.xcodeproj` en el repo; se genera desde `project.yml`.

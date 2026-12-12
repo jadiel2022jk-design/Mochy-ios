@@ -135,6 +135,8 @@ final class PlayerManager: ObservableObject {
         currentTime = 0
         duration = 0
 
+        try? AVAudioSession.sharedInstance().setActive(true)
+
         let item = AVPlayerItem(url: url)
         player.replaceCurrentItem(with: item)
         player.play()
@@ -191,7 +193,8 @@ final class PlayerManager: ObservableObject {
         do {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .default)
-            try session.setActive(true)
+            // La sesión se activa al reproducir la primera canción,
+            // no al abrir la app (así el arranque no toca el audio).
         } catch {
             // Sin sesión activa la app sigue funcionando en primer plano.
             print("No se pudo activar la sesión de audio: \(error)")

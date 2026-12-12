@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Compilar Mochy iOS (IPA sin firmar)
@@ -48,3 +51,14 @@ jobs:
           name: MochyIOS-ipa
           path: MochyIOS.ipa
           if-no-files-found: error
+
+      - name: Publicar el IPA en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Mochy iOS v1.0.${{ github.run_number }}
+          body: |
+            Mochy iOS, reproductor de música para iPhone estilo Mochy Music.
+            Descarga MochyIOS.ipa e instálalo con TrollStore, AltStore o Sideloadly.
+            Nota: en esta v1 las canciones suenan como vista previa de 30 segundos.
+          files: MochyIOS.ipa

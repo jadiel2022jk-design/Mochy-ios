@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+build/
+*.xcworkspace/
+*.xcsettings
+
+# IPA generado
+Payload/
+*.ipa
+
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+
+# Varios
+*.log

@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     name: Compilar Mochy iOS (IPA sin firmar)
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Descargar el código

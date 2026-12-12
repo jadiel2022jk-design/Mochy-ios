@@ -14,7 +14,7 @@ struct SearchView: View {
     @State private var hasSearched = false
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Group {
                 if isSearching {
                     ProgressView("Buscando…")
@@ -44,7 +44,7 @@ struct SearchView: View {
                         }
                     }
                     .listStyle(.plain)
-                    .scrollContentBackground(.hidden)
+                    .modifier(FondoListaTransparente())
                 }
             }
             .background(Color.black.ignoresSafeArea())
@@ -85,5 +85,18 @@ struct SearchView: View {
         }
 
         isSearching = false
+    }
+}
+
+
+/// `scrollContentBackground` exige iOS 16; en iOS 15 la lista
+/// se queda con su fondo por defecto (las filas ya van en negro).
+private struct FondoListaTransparente: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 16.0, *) {
+            content.scrollContentBackground(.hidden)
+        } else {
+            content
+        }
     }
 }

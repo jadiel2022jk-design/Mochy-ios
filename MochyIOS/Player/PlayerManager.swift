@@ -16,7 +16,8 @@ enum RepeatMode: String, CaseIterable {
 /// de 30 segundos que da la iTunes Search API (`Song.previewURL`), pero
 /// toda la lógica (cola, aleatorio, repetir, pantalla de bloqueo) trabaja
 /// sobre `Song`, así que cambiar la fuente en el futuro (MusicKit, un
-/// servidor propio, archivos locales...) solo exige cambiar `load(_:)`.
+/// servidor propio...) solo exige cambiar `load(_:)`. Las canciones
+/// descargadas ya suenan desde su archivo local en Documents/Descargas.
 @MainActor
 final class PlayerManager: ObservableObject {
 
@@ -129,7 +130,10 @@ final class PlayerManager: ObservableObject {
     // MARK: - Carga de la fuente de audio
 
     private func load(_ song: Song) {
-        guard let url = song.previewURL else { return }
+        // Si la canción está descargada, suena desde el archivo local
+        // (offline); si no, desde la vista previa en línea.
+        guard let url = DownloadStore.localFileURL(trackId: song.id)
+            ?? song.previewURL else { return }
 
         currentSong = song
         currentTime = 0

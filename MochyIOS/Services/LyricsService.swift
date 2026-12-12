@@ -28,7 +28,7 @@ struct LyricsService {
         guard let url = components?.url else { return nil }
 
         var request = URLRequest(url: url)
-        request.setValue("Mochy iOS (proyecto open source)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Sound (proyecto open source)", forHTTPHeaderField: "User-Agent")
 
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               let http = response as? HTTPURLResponse,

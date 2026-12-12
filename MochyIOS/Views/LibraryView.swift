@@ -6,7 +6,7 @@ struct LibraryView: View {
     @EnvironmentObject private var library: LibraryStore
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     favoritesSection

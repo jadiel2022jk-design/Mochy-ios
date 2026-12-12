@@ -4,21 +4,22 @@ import SwiftUI
 /// Al tocarlo se abre la pantalla «Ahora suena».
 struct MiniPlayer: View {
     @EnvironmentObject private var player: PlayerManager
+    @EnvironmentObject private var settings: AppSettings
     var onTap: () -> Void
 
     var body: some View {
         if let song = player.currentSong {
             HStack(spacing: 12) {
-                ArtworkImage(url: song.artworkURL, size: 46, cornerRadius: 10)
+                ArtworkImage(url: song.artworkURL(size: settings.artworkPixels), size: 46, cornerRadius: 10)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(song.trackName)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
                         .lineLimit(1)
                     Text(song.artistName)
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.65))
+                        .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
 
@@ -29,7 +30,7 @@ struct MiniPlayer: View {
                 } label: {
                     Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                         .font(.title3)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
                         .frame(width: 40, height: 40)
                 }
                 .accessibilityLabel(player.isPlaying ? "Pausar" : "Reproducir")
@@ -39,7 +40,7 @@ struct MiniPlayer: View {
                 } label: {
                     Image(systemName: "forward.fill")
                         .font(.title3)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
                         .frame(width: 40, height: 40)
                 }
                 .accessibilityLabel("Siguiente canción")
@@ -49,7 +50,7 @@ struct MiniPlayer: View {
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .stroke(.white.opacity(0.12), lineWidth: 1)
+                    .stroke(Color.primary.opacity(0.12), lineWidth: 1)
             )
             .shadow(color: .black.opacity(0.35), radius: 16, y: 6)
             .padding(.horizontal, 12)
